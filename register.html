@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register - Neuro Guardian AI</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920') no-repeat center center;
+background-size:cover;
+}
+
+.overlay{
+width:100%;
+height:100vh;
+background:rgba(0,0,0,0.7);
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.register-box{
+width:420px;
+padding:35px;
+
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+
+border-radius:20px;
+
+text-align:center;
+color:white;
+
+box-shadow:0 0 25px cyan;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+
+border:none;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+
+background:cyan;
+border:none;
+border-radius:10px;
+
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:white;
+}
+
+a{
+color:cyan;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="register-box">
+
+<h1>Create Account</h1>
+
+<br>
+
+<input type="text" placeholder="Full Name">
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Password">
+
+<input type="password" placeholder="Confirm Password">
+
+<a href="dashboard.html">
+<button>REGISTER</button>
+</a>
+
+<br><br>
+
+<p>Already have an account?</p>
+
+<a href="index.html">Login Here</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
