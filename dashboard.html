@@ -35,7 +35,19 @@
     .value{margin-top:15px;font-size:34px;font-weight:bold}
     /* Panels */
     .panel{margin-top:35px;background:rgba(17,33,56,.9);border-radius:15px;padding:25px}
-    .panel input[type="text"], .panel input[type="file"]{width:100%;padding:14px;border:none;border-radius:8px;margin:15px 0}
+.panel input[type="text"],
+.panel input[type="password"],
+.panel input[type="file"]{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    margin:15px 0;
+    font-size:15px;
+    background:#f8f9fa;
+    color:#222;
+    outline:none;
+}
     .panel textarea{width:100%;height:180px;padding:15px;margin-top:15px;border:none;border-radius:10px;resize:none;outline:none;font-size:15px;background:#f8f9fa;color:#222}
     .panel button{width:100%;padding:14px;background:#00d9ff;border:none;border-radius:8px;font-size:18px;font-weight:bold;cursor:pointer;transition:.3s}
     .panel button:hover{background:#00bcd4}
@@ -54,6 +66,40 @@
     @media(max-width:900px){.bottom{grid-template-columns:1fr}}
     /* Small helper */
     .row{display:flex;gap:10px;align-items:center}
+    #themeBtn{
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    background:#00eaff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.light-mode{
+    background:#f2f6fc;
+    color:#111;
+}
+
+.light-mode .sidebar,
+.light-mode .header,
+.light-mode .banner,
+.light-mode .card,
+.light-mode .panel{
+    background:white;
+    color:#111;
+}
+
+.light-mode input,
+.light-mode textarea{
+    background:#f8f8f8;
+    color:#111;
+}
+
+.light-mode .logo,
+.light-mode h2,
+.light-mode h3{
+    color:#0077cc;
+}
     #historyTableStyle{
     width:100%;
     border-collapse:collapse;
@@ -137,6 +183,7 @@
     font-weight:bold;
 }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <aside class="sidebar">
@@ -148,8 +195,12 @@
       <li>🦠 File Scanner</li>
       <li>🌐 Network Monitor</li>
       <li>🤖 AI Engine</li>
+      <li>🛡️ Intrusion Detection</li>
+      <li>📱 QR Scanner</li>
       <li>📊 Analytics</li>
+      <li>💬 AI Assistant</li>
       <li>⚙️ Settings</li>
+      
 </ul>
   </aside>
   <main class="main">
@@ -165,6 +216,9 @@
         type="text"
         placeholder="Search Dashboard..."
     >
+    <button id="themeBtn" onclick="toggleTheme()">
+    🌙 light
+</button>
     <span class="profile" onclick="window.location.href='login.html'" style="cursor:pointer;">
     👤 Admin
 </span>
@@ -204,7 +258,85 @@
         <button id="scanFileBtn">Scan File</button>
         <div id="fileResult" class="result"></div>
       </div>
-    </section>
+      <div class="panel">
+
+    <h2 style="color:#00eaff;text-align:center;">
+        🛡 Cyber Attack Simulation
+    </h2>
+
+    <p style="text-align:center;color:#bbb;">
+        Simulate a cyber attack and watch Neuro Guardian AI respond live.
+    </p>
+
+    <button onclick="startSimulation()">
+        ▶ Start Simulation
+    </button>
+
+    <h3
+        id="simulationStatus"
+        style="margin-top:25px;text-align:center;color:#00eaff;">
+        Waiting...
+    </h3>
+
+</div>
+      <section class="panel">
+
+    <h2 style="text-align:center;color:#00eaff;">
+        🔒 Password Strength Checker
+    </h2>
+
+    <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter Password">
+
+    <button id="checkPasswordBtn">
+        Check Password
+    </button>
+
+    <div id="passwordResult" class="result"></div>
+
+   </section>
+   <section class="panel">
+
+    <h2 style="text-align:center;color:#00eaff;">
+        🛡️ Intrusion Detection
+    </h2>
+
+    <button id="intrusionBtn">
+        Check Intrusion Status
+    </button>
+
+    <div id="intrusionStatus"
+         class="result"
+         style="margin-top:20px;">
+
+        🟢 No Suspicious Activity
+
+    </div>
+
+</section>
+<div class="panel">
+
+<h2 style="color:#00eaff;">
+🛡 USB Device Monitor
+</h2>
+
+<button onclick="checkUSB()">
+
+Check USB Device
+
+</button>
+
+<div
+id="usbResult"
+style="margin-top:20px;color:#00eaff;">
+
+Waiting...
+
+</div>
+
+</div>
    <div class="panel">
 
 <h2 style="text-align:center;color:#00eaff;margin-bottom:20px;">
@@ -237,6 +369,7 @@
     <h2 style="text-align:center;color:#00eaff;">
         🚨 Live Alerts
     </h2>
+     <section class="panel">
 
     <div id="liveAlerts">
 
@@ -260,11 +393,16 @@
     </div>
 
 </div>
+
+</div>
 <div class="panel">
 
     <h2 style="text-align:center;color:#00eaff;">
         📊 Threat Analytics
     </h2>
+    <div class="panel">
+
+</div>
 
 <div id="threatChart" class="barGraph">
 
@@ -288,11 +426,47 @@
         <span>Threats</span>
     </div>
 
+
 </div>
 </div>
 </div>
+<div class="panel">
+
+<h2 style="text-align:center;color:#00eaff;">
+🤖 AI Security Assistant
+</h2>
+
+<textarea id="chatQuestion"
+placeholder="Ask about Cyber Security..."
+style="height:120px;"></textarea>
+
+<button id="askAiBtn">
+Ask AI
+</button>
+
+<div id="chatAnswer"
+style="margin-top:20px;font-size:18px;">
+</div>
+
+</div>
+<div class="panel">
+
+<h2 style="text-align:center;color:#00eaff;">
+🩺 AI Security Health Check
+</h2>
+
+<button onclick="runHealthCheck()">
+Run Health Check
+</button>
+
+<div id="healthResult"
+style="margin-top:20px;font-size:18px;">
+Ready...
+</div>
+
     <footer>© 2026 Neuro Guardian AI</footer>
   </main>
+
   <script>
     // Config
     // Utils
@@ -467,29 +641,33 @@ async function loadRecommendation(){
     const response = await fetch("http://127.0.0.1:8000/stats");
     const data = await response.json();
 
-    document.getElementById("urlBar").style.height =
-        (data.urls_scanned * 10) + "px";
+    const maxHeight = 250;
 
-    document.getElementById("emailBar").style.height =
-        (data.emails_scanned * 10) + "px";
+document.getElementById("urlBar").style.height =
+    Math.min(data.urls_scanned * 15, maxHeight) + "px";
 
-    document.getElementById("fileBar").style.height =
-        (data.files_scanned * 10) + "px";
+document.getElementById("emailBar").style.height =
+    Math.min(data.emails_scanned * 15, maxHeight) + "px";
 
-    document.getElementById("threatBar").style.height =
-        (data.threats_detected * 10) + "px";
-}
+document.getElementById("fileBar").style.height =
+    Math.min(data.files_scanned * 15, maxHeight) + "px";
+
+document.getElementById("threatBar").style.height =
+    Math.min(data.threats_detected * 15, maxHeight) + "px";
+  }
 loadStats();
 loadHistory();
 loadAlerts();
 loadRecommendation();
 loadChart();
 
+
 setInterval(loadStats,2000);
 setInterval(loadHistory,2000);
 setInterval(loadAlerts,2000);
 setInterval(loadRecommendation,2000);
 setInterval(loadChart,2000);
+
     // URL Scan
     async function scanURL(){
       const input = byId('urlInput');
@@ -514,6 +692,40 @@ setInterval(loadChart,2000);
         btn.disabled = false; btn.textContent = 'Scan URL';
       }
     }
+   
+    async function startSimulation(){
+
+    const status = document.getElementById("simulationStatus");
+
+    status.innerHTML = "🌐 Scanning Network...";
+
+    setTimeout(() => {
+        status.innerHTML = "🔍 Suspicious Activity Found...";
+    }, 1500);
+
+    setTimeout(() => {
+        status.innerHTML = "🤖 AI Analysing Threat...";
+    }, 3000);
+
+    setTimeout(() => {
+        status.innerHTML = "🚨 Blocking Threat...";
+    }, 4500);
+
+    // Real backend call
+    const response = await fetch("http://127.0.0.1:8000/start-simulation", {
+        method: "POST"
+    });
+
+    const data = await response.json();
+
+    setTimeout(() => {
+
+        loadStats(); // Refresh live dashboard cards
+
+        status.innerHTML = "🛡 Threat Blocked Successfully";
+
+    }, 6000);
+}
     // Email Scan
     async function scanEmail(){
       const ta = byId('emailInput');
@@ -585,12 +797,160 @@ async function scanFile() {
 
     }
 }
+async function askAI(){
 
+    const question = byId("chatQuestion").value;
 
+    const response = await fetch("http://127.0.0.1:8000/ai-chat",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            question:question
+        })
+
+    });
+
+    const data = await response.json();
+
+    byId("chatAnswer").innerHTML = data.answer;
+
+}
+async function checkPassword(){
+
+    const password =
+        document.getElementById("passwordInput").value;
+
+    const response = await fetch(
+        "http://127.0.0.1:8000/check-password",
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                password:password
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    document.getElementById("passwordResult").innerHTML = `
+        🔒 Strength : <b>${data.strength}</b><br><br>
+
+        ⭐ Score : ${data.score}/5<br><br>
+
+        ${data.suggestions.join("<br>")}
+    `;
+
+}async function loadIntrusion(){
+
+    const response = await fetch("http://127.0.0.1:8000/intrusion-status");
+
+    const data = await response.json();
+
+    document.getElementById("intrusionStatus").innerHTML = `
+        <b>Status :</b> ${data.status}<br>
+        <b>Failed Logins :</b> ${data.failed_logins}<br>
+        <b>Risk Level :</b> ${data.risk}
+    `;
+
+}
+async function checkUSB(){
+
+    const response =
+    await fetch("http://127.0.0.1:8000/usb-status");
+
+    const data =
+    await response.json();
+
+    const result =
+    document.getElementById("usbResult");
+
+    if(data.connected){
+
+        let html = "";
+
+        data.devices.forEach(device=>{
+
+            html += `
+            🟢 Connected<br><br>
+
+            Drive : ${device.device}<br>
+
+            Mount : ${device.mount}<br>
+
+            File System : ${device.filesystem}<br><br>
+            `;
+
+        });
+
+        result.innerHTML = html;
+
+    }
+
+    else{
+
+        result.innerHTML =
+        "❌ No USB Device Connected";
+
+    }
+
+}
+async function loadTrendGraph(){
+
+    const response = await fetch("http://127.0.0.1:8000/stats");
+    const data = await response.json();
+
+    chart.data.datasets[0].data = [
+        data.urls_scanned,
+        data.emails_scanned,
+        data.files_scanned,
+        data.threats_detected
+    ];
+
+    chart.update();
+}
+async function runHealthCheck(){
+
+    const response =
+    await fetch("http://127.0.0.1:8000/health-check");
+
+    const data =
+    await response.json();
+
+    document.getElementById("healthResult").innerHTML =
+
+    `
+    🛡 Security Score : <b>${data.security_score}%</b><br><br>
+
+    🚨 Threats : <b>${data.threats_detected}</b><br><br>
+
+    🔗 URLs : <b>${data.urls_scanned}</b><br><br>
+
+    📧 Emails : <b>${data.emails_scanned}</b><br><br>
+
+    🦠 Files : <b>${data.files_scanned}</b><br><br>
+
+    🔒 Blocked : <b>${data.blocked_threats}</b><br><br>
+
+    💚 Health : <b>${data.health_status}</b>
+    `;
+}
 // Wire up events
 byId('scanUrlBtn').addEventListener('click', scanURL);
 byId('scanEmailBtn').addEventListener('click', scanEmail);
 byId('scanFileBtn').addEventListener('click', scanFile);
+byId('checkPasswordBtn').addEventListener('click', checkPassword);
+byId("intrusionBtn").addEventListener("click", loadIntrusion);
+byId("askAiBtn").addEventListener("click", askAI);
 
 byId('urlInput').addEventListener('keydown', function(e){
     if(e.key === 'Enter'){
@@ -619,6 +979,48 @@ function openProfile() {
     window.location.href = "account.html";
 }
 
+async function changeTrend(type){
+
+    const response=await fetch("http://127.0.0.1:8000/trend");
+
+    const data=await response.json();
+
+    createChart(data[type]);
+
+}
+
+loadTrend();
+const themeBtn = byId("themeBtn");
+
+themeBtn.addEventListener("click", function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        themeBtn.innerHTML="🌙 Dark Mode";
+
+        localStorage.setItem("theme","light");
+
+    }else{
+
+        themeBtn.innerHTML="☀️ Light Mode";
+
+        localStorage.setItem("theme","dark");
+
+    }
+
+});
+
+const savedTheme = localStorage.getItem("theme");
+
+if(savedTheme=="light"){
+
+    document.body.classList.add("light-mode");
+
+    themeBtn.innerHTML="🌙 Dark Mode";
+
+}
 </script>
 
 </body>
