@@ -1,12 +1,5 @@
 fastapi
 uvicorn
 python-multipart
-flask-cors
-gunicorn
 requests
-psutil
-watchdog
-reportlab
-pandas
-numpy
-scikit-learn
+jinja2
