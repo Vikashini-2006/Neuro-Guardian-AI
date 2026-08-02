@@ -1,8 +1,14 @@
-Flask
+fastapi
+uvicorn
 gunicorn
-Flask-SQLAlchemy
+python-multipart
+
+flask
+flask-cors
 requests
 psutil
+watchdog
 reportlab
 pandas
 numpy
+scikit-learn
